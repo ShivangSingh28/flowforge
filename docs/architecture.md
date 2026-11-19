@@ -18,13 +18,13 @@ flowchart LR
 
 ### Runtime components
 
-| Component | Responsibility | Dependency |
-|---|---|---|
-| API | Validates job submissions, applies idempotency behavior, and commits a job with its outbox event atomically | PostgreSQL |
-| PostgreSQL | System of record for jobs, attempts, outbox events, publication leases, and worker execution leases | — |
+| Component    | Responsibility                                                                                              | Dependency           |
+| ------------ | ----------------------------------------------------------------------------------------------------------- | -------------------- |
+| API          | Validates job submissions, applies idempotency behavior, and commits a job with its outbox event atomically | PostgreSQL           |
+| PostgreSQL   | System of record for jobs, attempts, outbox events, publication leases, and worker execution leases         | —                    |
 | Outbox Relay | Claims due outbox events, publishes persistent messages, waits for broker confirms, and records publication | PostgreSQL, RabbitMQ |
-| RabbitMQ | Durable job transport and dead-letter routing | — |
-| Worker | Consumes deliveries, claims jobs using database leases, executes handlers, persists outcomes, and ACKs | PostgreSQL, RabbitMQ |
+| RabbitMQ     | Durable job transport and dead-letter routing                                                               | —                    |
+| Worker       | Consumes deliveries, claims jobs using database leases, executes handlers, persists outcomes, and ACKs      | PostgreSQL, RabbitMQ |
 
 The API can start and accept submissions while RabbitMQ is unavailable; the relay retries publication when the broker becomes available. The relay and worker are separate runnable processes (`npm run relay` and `npm run worker`).
 
