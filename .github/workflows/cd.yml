@@ -36,7 +36,15 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
 
           printf '%s\n' "$EC2_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
           chmod 600 ~/.ssh/known_hosts
+
+          echo "Target host: $EC2_HOST"
+          echo "Checking known_hosts entry..."
+          ssh-keygen -F "$EC2_HOST" -f ~/.ssh/known_hosts || true
+
+          echo "Known host fingerprints:"
+          ssh-keygen -lf ~/.ssh/known_hosts || true
 
           ssh -i ~/.ssh/id_ed25519 \
             -o IdentitiesOnly=yes \
