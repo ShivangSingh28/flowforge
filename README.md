@@ -1,4 +1,4 @@
-# FlowForge
+<img width="1600" height="807" alt="image" src="https://github.com/user-attachments/assets/86871cdd-3a4b-46f3-8a5d-d7b694917dbd" /># FlowForge
 
 [![CI](https://github.com/ShivangSingh28/flowforge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ShivangSingh28/flowforge/actions/workflows/ci.yml)
 ![Node.js 22](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
@@ -342,3 +342,11 @@ your `.env` file.
 - `docker-compose.yml` — local PostgreSQL service, health check, and persistent volume
 - `tests/` — HTTP application tests
 - `docker/` — reserved for future container-related files
+
+## Deployment SS
+
+<img width="1600" height="810" alt="image" src="https://github.com/user-attachments/assets/8b3bec40-804b-4183-a6cc-afca73bf623d" />
+<img width="1600" height="811" alt="image" src="https://github.com/user-attachments/assets/9aef93b9-13b7-44f4-a4fd-0819a49d5bc7" />
+<img width="1600" height="807" alt="image" src="https://github.com/user-attachments/assets/da227ca2-04af-4386-a44b-b7abd0526308" />
+<img width="1600" height="809" alt="image" src="https://github.com/user-attachments/assets/fe6ed4af-7649-4474-b178-76bb51f11cb3" />
+
